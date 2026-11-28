@@ -11,9 +11,21 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_svg: ^2.0.10
+  font_awesome_flutter: ^10.7.0
+  flutter_native_splash: ^2.4.6
+  shared_preferences: ^2.0.15
+  firebase_core: ^3.9.0
+  firebase_auth: ^5.7.0
+  firebase_storage: ^12.4.10
+  firebase_database: ^11.3.10
 
 
   cupertino_icons: ^1.0.8
+  flutter_foreground_task: ^11.0.3
+  image_picker: ^1.2.4
+  image_cropper: ^12.2.1
+  flutter_image_compress: ^2.5.1
 
 dev_dependencies:
   flutter_test:
@@ -24,4 +36,24 @@ dev_dependencies:
 flutter:
 
   uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/fonts/
+
+flutter_native_splash:
+  color: "#ffffff"
+  image: assets/images/splash.png
+  branding: assets/images/splash.png
+  branding_bottom_padding: 24
+  color_dark: "#121212"
+  image_dark: assets/images/splash.png
+  branding_dark: assets/images/splash.png
+
+  android_12:
+    image: assets//images/splash.png
+    icon_background_color: "#ffffff"
+    image_dark: assets/images/splash.png
+    icon_background_color_dark: "#121212"
+
+  web: true
 
