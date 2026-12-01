@@ -1,8 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:flutter_template/pages/home_page.dart';
 import 'package:flutter_template/pages/sign_in.dart';
@@ -11,8 +10,8 @@ import 'package:flutter_template/pages/sign_up.dart';
 void main() async {
   WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
-  await Firebase.initializeApp();
-  FlutterForegroundTask.init(
+  //await Firebase.initializeApp();
+  /*FlutterForegroundTask.init(
     androidNotificationOptions: AndroidNotificationOptions(
       channelId: 'keep_app_alive',
       channelName: 'Running Service',
@@ -34,11 +33,11 @@ void main() async {
   FlutterForegroundTask.startService(
     notificationTitle: 'App running on background',
     notificationText: 'always ready',
-  );
+  );*/
 
   FlutterNativeSplash.remove();
 
-  runApp(const MyApp());
+  runApp(const ProviderScope(child: MyApp()));
 }
 
 class MyApp extends StatelessWidget {
@@ -118,7 +117,8 @@ class _MyStatefulWidgetState extends State<MyStatefulWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return !_isEmailVerified
+    //return !_isEmailVerified
+    return false
         ? Scaffold(
             body: Stack(
               children: [
