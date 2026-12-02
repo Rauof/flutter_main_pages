@@ -46,7 +46,7 @@ flutter:
 flutter_native_splash:
   color: "#ffffff"
   image: assets/images/splash.png
-  branding: assets/images/splash.png
+  branding: assets/images/sqplash.png
   branding_bottom_padding: 24
   color_dark: "#121212"
   image_dark: assets/images/splash.png
